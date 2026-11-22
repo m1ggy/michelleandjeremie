@@ -143,6 +143,14 @@
     #envelope > :nth-child(2) { animation-delay: 0.2s; }
     #envelope > :nth-child(3) { animation-delay: 0.4s; }
     #envelope > :nth-child(4) { animation-delay: 0.6s; }
+    #envelope > :nth-child(5) { animation-delay: 0.8s; }
+    #envelope .sound-note {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--greige);
+      opacity: 0.85;
+      margin-top: -0.5rem;
+    }
     #envelope .script { font-size: clamp(1.9rem, 7vw, 3.25rem); }
     /* Names just a touch smaller than "You are invited!" */
     #envelope .eyebrow { font-size: clamp(1.2rem, 4.7vw, 2.35rem); margin-bottom: 0.5rem; }
@@ -970,6 +978,7 @@
     <p class="script">You are invited!</p>
     <button class="btn light" id="open-invite" disabled>Loading&hellip;</button>
     <div class="load-bar" aria-hidden="true"><i></i></div>
+    <p class="sound-note">&#9835; Turn your sound on for the full experience</p>
   </div>
 
   <nav>
@@ -1055,7 +1064,7 @@
           <li>Kristine Maravilla-Castillo</li>
           <li>Joseth Francisco</li>
           <li>Yen Sawit &amp; Cherwin Sawit</li>
-          <li>Genelyn Saturay &amp; Melvin Hiponia</li>
+          <li>Genelyn Glinoga &amp; Melvin Hiponia</li>
         </ul>
       </div>
 
@@ -1401,6 +1410,11 @@
         document.addEventListener('pointerdown', startMusic, { once: true });
       });
     };
+    // Loop forever: backup for browsers that ignore the loop attribute
+    if (music) {
+      music.loop = true;
+      music.addEventListener('ended', () => { music.currentTime = 0; music.play().catch(() => {}); });
+    }
     // Pause while the tab is in the background, resume on return
     document.addEventListener('visibilitychange', () => {
       if (!musicOn) return;
